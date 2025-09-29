@@ -1,0 +1,21 @@
+# Archivo de configuración para GitHub Actions
+# Ejecuta el script de automatización en cada push a main
+
+name: CI/CD Automation
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v3
+      - name: Instalar dependencias
+        run: sudo apt-get update && sudo apt-get install -y jq
+      - name: Dar permisos de ejecución al script
+        run: chmod +x ./automation.sh
+      - name: Ejecutar script de automatización
+        run: ./automation.sh --port 3000
